@@ -141,7 +141,8 @@ hl.layer_rule({ match = { namespace = "quickshell:.*" }, blur_popups = true})
 hl.layer_rule({ match = { namespace = "quickshell:.*" }, blur = true})
 hl.layer_rule({ match = { namespace = "quickshell:.*" }, ignore_alpha = 0.5})
 -- Keep translucent launcher surfaces blurred over windows, including below 50% opacity.
-hl.layer_rule({ match = { namespace = "^quickshell:overview$" }, blur = true, ignore_alpha = 0.01, xray = false})
+-- ignore_alpha 0.6: blur the panel (alpha >= 0.7) but not its soft drop shadow.
+hl.layer_rule({ match = { namespace = "^quickshell:overview$" }, blur = true, ignore_alpha = 0.6, xray = false})
 -- PERF: background is the bottom-most full-screen layer on every monitor.
 -- Blurring it is pointless (nothing below it) but costs 2 full-screen blur passes
 -- per monitor per frame. Explicitly cancel the wildcard blur above.
@@ -160,7 +161,11 @@ hl.layer_rule({ match = { namespace = "quickshell:notificationPopup" }, animatio
 hl.layer_rule({ match = { namespace = "quickshell:overlay" }, no_anim = true})
 hl.layer_rule({ match = { namespace = "quickshell:overlay" }, ignore_alpha = 1})
 hl.layer_rule({ match = { namespace = "quickshell:overview" }, no_anim = true})
-hl.layer_rule({ match = { namespace = "quickshell:overview" }, ignore_alpha = 1})
+-- Recents switcher: full-screen blurred scrim (scrim alpha ~0.65), no slide animation
+hl.layer_rule({ match = { namespace = "quickshell:recents" }, no_anim = true})
+hl.layer_rule({ match = { namespace = "quickshell:recents" }, ignore_alpha = 0.3})
+hl.layer_rule({ match = { namespace = "quickshell:shelf" }, no_anim = true})
+hl.layer_rule({ match = { namespace = "quickshell:shelf" }, ignore_alpha = 0.3})
 hl.layer_rule({ match = { namespace = "quickshell:osk" }, animation = "slide bottom"})
 hl.layer_rule({ match = { namespace = "quickshell:polkit" }, no_anim = true})
 hl.layer_rule({ match = { namespace = "quickshell:popup" }, xray = false}) -- No weird color for bar tooltips (this in theory should suffice)

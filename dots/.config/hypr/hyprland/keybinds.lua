@@ -22,8 +22,11 @@ hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"),
     { ignore_mods = true, transparent = true, release = true })
 hl.bind("SUPER_R", hl.dsp.global("quickshell:workspaceNumber"),
     { ignore_mods = true, transparent = true, release = true })
-hl.bind("SUPER + Tab", hl.dsp.global("quickshell:overviewWorkspacesToggle"), { description = "Shell: Toggle overview" })
+hl.bind("SUPER + Tab", hl.dsp.global("quickshell:recentsNext"), { description = "Shell: Recent windows (hold Super, tap Tab)" })
+hl.bind("SUPER + SHIFT + Tab", hl.dsp.global("quickshell:recentsPrev"), { description = "Shell: Recent windows, reverse" })
+hl.bind("SUPER + CTRL + Tab", hl.dsp.global("quickshell:overviewWorkspacesToggle"), { description = "Shell: Toggle overview" })
 hl.bind("SUPER + V", hl.dsp.global("quickshell:overviewClipboardToggle"))
+hl.bind("SUPER + SHIFT + V", hl.dsp.global("quickshell:shelfToggle"), { description = "Shell: Toggle drop shelf" })
 hl.bind("SUPER + Period", hl.dsp.global("quickshell:overviewEmojiToggle"))
 hl.bind("SUPER + A", hl.dsp.global("quickshell:sidebarLeftToggle"), { description = "Shell: Toggle left sidebar" })
 hl.bind("SUPER + ALT + A", hl.dsp.global("quickshell:sidebarLeftToggleDetach"))

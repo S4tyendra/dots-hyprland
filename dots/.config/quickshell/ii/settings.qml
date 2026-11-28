@@ -78,6 +78,11 @@ ApplicationWindow {
             component: "modules/settings/ServicesConfig.qml"
         },
         {
+            name: Translation.tr("Mail"),
+            icon: "mail",
+            component: "modules/settings/MailConfig.qml"
+        },
+        {
             name: Translation.tr("Advanced"),
             icon: "construction",
             component: "modules/settings/AdvancedConfig.qml"
@@ -193,7 +198,6 @@ ApplicationWindow {
 
                 NavigationRail {
                     id: navRail
-                    spacing: 12
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 10

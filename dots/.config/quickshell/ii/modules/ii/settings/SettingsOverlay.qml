@@ -83,6 +83,11 @@ Scope {
             component: Qt.resolvedUrl("../../settings/ServicesConfig.qml")
         },
         {
+            name: Translation.tr("Mail"),
+            icon: "mail",
+            component: Qt.resolvedUrl("../../settings/MailConfig.qml")
+        },
+        {
             name: Translation.tr("Advanced"),
             icon: "construction",
             component: Qt.resolvedUrl("../../settings/AdvancedConfig.qml")

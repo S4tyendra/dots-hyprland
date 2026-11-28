@@ -33,6 +33,7 @@ ShellRoot {
         LiveWallpaper.load()
         Wallpapers.load()
         Updates.load()
+        Mail.load()
     }
 
 

@@ -598,6 +598,22 @@ Singleton {
                 property bool orderBottomUp: false
                 property bool centerIcons: true
             }
+            property JsonObject shelf: JsonObject {
+                property bool enable: true
+                property string edge: "auto" // "auto" (outer edge of each monitor), "left", "right", "top" or "bottom"
+                property bool copyOnDrop: false // Always keep a copy instead of referencing the original file
+                property JsonObject clipboard: JsonObject {
+                    property bool files: true // Files copied in a file manager
+                    property bool paths: true // Copied text that is a path to an existing file
+                    property bool images: true // Copied images
+                    property int imageCount: 3 // Only the latest N clipboard images are kept
+                }
+            }
+            property JsonObject recents: JsonObject {
+                property bool allMonitors: true
+                property bool currentWorkspaceOnly: false
+                property bool livePreview: false // Live-update every card (costly); otherwise only the selected card is live
+            }
 
             property JsonObject regionSelector: JsonObject {
                 property JsonObject targetRegions: JsonObject {
@@ -660,6 +676,15 @@ Singleton {
                 }
             }
 
+            property JsonObject mail: JsonObject {
+                property bool enable: true
+                property bool otpAutoCopy: true // Copy one-time codes from new mail to the clipboard
+                property bool notify: true // Notify on new mail
+                property int fetchCount: 40 // Recent messages kept per account
+                // [{ "id": "work", "name": "Work", "host": "imap.example.com", "port": 993, "user": "me@example.com", "folder": "INBOX" }]
+                // Passwords: secret-tool store --label="Mail: USER" application ii-mail account USER   (or "password" inline)
+                property list<var> accounts: []
+            }
             property JsonObject sidebar: JsonObject {
                 property bool keepRightSidebarLoaded: true
                 property JsonObject translator: JsonObject {

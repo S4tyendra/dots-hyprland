@@ -111,7 +111,8 @@ Item { // Wrapper
         implicitWidth: columnLayout.implicitWidth
         implicitHeight: columnLayout.implicitHeight
         radius: searchBar.height / 2 + searchBar.verticalPadding
-        color: Appearance.colors.colBackgroundSurfaceContainer
+        // Slightly more translucent than other surfaces so the compositor blur shows through
+        color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainer, Math.max(Appearance.backgroundTransparency, 0.3))
 
         Behavior on implicitHeight {
             id: searchHeightBehavior
